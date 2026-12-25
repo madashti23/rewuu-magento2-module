@@ -82,6 +82,12 @@ the form on rewuu.com.
 - All dynamic text and URLs are escaped in the template. No raw SQL and no
   inline JavaScript are used.
 
+## Assets
+
+- `assets/icon.png` (512×512) and `assets/icon-256.png` (256×256) — product icon
+- `assets/screenshot-order-confirmation.png` — storefront order confirmation preview
+- `assets/rewuu-feedback-forms-user-guide.pdf` — user guide (PDF)
+
 ## Support
 
 - Documentation: https://rewuu.com/docs
