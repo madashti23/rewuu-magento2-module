@@ -85,7 +85,9 @@ the form on rewuu.com.
 ## Assets
 
 - `assets/icon.png` (512×512) and `assets/icon-256.png` (256×256) — product icon
-- `assets/screenshot-order-confirmation.png` — storefront order confirmation preview
+- `assets/thumbnail.png` (800×500) — product thumbnail / preview card
+- `assets/screenshot-order-confirmation.png` (1280×860) — storefront order confirmation preview
+- `assets/screenshot-admin-settings.png` (1280×860) — admin configuration preview
 - `assets/rewuu-feedback-forms-user-guide.pdf` — user guide (PDF)
 
 ## Support
