@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <rewuu_feedback>
+            <general>
+                <enabled>1</enabled>
+                <form_url/>
+                <show_on_success>1</show_on_success>
+                <cta_label>Share your feedback</cta_label>
+            </general>
+        </rewuu_feedback>
+    </default>
+</config>

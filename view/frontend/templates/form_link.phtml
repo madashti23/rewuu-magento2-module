@@ -1,0 +1,22 @@
+<?php
+/**
+ * Rewuu Feedback Forms — order confirmation feedback link.
+ *
+ * @var \Rewuu\FeedbackForms\Block\FormLink $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<?php if ($block->isVisible()): ?>
+<div class="rewuu-feedback-cta" data-rewuu-feedback="form-link">
+    <p class="rewuu-feedback-cta__text">
+        <?= $escaper->escapeHtml(__('How did we do? Tell us about your order.')) ?>
+    </p>
+    <a class="action primary rewuu-feedback-cta__link"
+       href="<?= $block->getEscapedFormUrl() ?>"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="<?= $block->getEscapedAriaLabel() ?>">
+        <?= $block->getEscapedCtaLabel() ?>
+    </a>
+</div>
+<?php endif; ?>

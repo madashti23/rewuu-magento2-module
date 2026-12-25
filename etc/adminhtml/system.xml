@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="rewuu_feedback" translate="label" type="text" sortOrder="450" showInDefault="1"
+                 showInWebsite="1" showInStore="1">
+            <label>Rewuu Feedback Forms</label>
+            <tab>general</tab>
+            <resource>Rewuu_FeedbackForms::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1"
+                   showInWebsite="1" showInStore="1">
+                <label>General Settings</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Enable Rewuu Feedback Forms</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Turn the storefront feedback link on or off.</comment>
+                </field>
+                <field id="form_url" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Rewuu Feedback Form URL</label>
+                    <validate>required-entry validate-url</validate>
+                    <comment>Paste the published Rewuu form URL, for example https://rewuu.com/f/order-feedback. Only https://rewuu.com/f/&lt;slug&gt; URLs are accepted.</comment>
+                </field>
+                <field id="show_on_success" translate="label comment" type="select" sortOrder="30" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Show on Order Confirmation Page</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>When enabled, the feedback link appears on the checkout success page.</comment>
+                </field>
+                <field id="cta_label" translate="label comment" type="text" sortOrder="40" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Link Label</label>
+                    <comment>Text shown on the feedback button. Leave empty to use "Share your feedback".</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

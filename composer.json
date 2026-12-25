@@ -1,0 +1,33 @@
+{
+    "name": "rewuu/module-feedback-forms",
+    "description": "Rewuu Feedback Forms — AI customer feedback software. Adds a Rewuu feedback form link to the Magento order confirmation page.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "magento2",
+        "magento",
+        "adobe commerce",
+        "feedback",
+        "customer feedback",
+        "rewuu"
+    ],
+    "homepage": "https://rewuu.com",
+    "support": {
+        "email": "hello@rewuu.com",
+        "issues": "https://github.com/madashti23/rewuu-magento2-module/issues",
+        "source": "https://github.com/madashti23/rewuu-magento2-module"
+    },
+    "require": {
+        "php": ">=8.1",
+        "magento/framework": ">=103.0.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Rewuu\\FeedbackForms\\": ""
+        }
+    }
+}
