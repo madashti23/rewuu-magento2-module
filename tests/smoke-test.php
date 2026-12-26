@@ -226,12 +226,11 @@ namespace {
     check(trim($hiddenInvalid) === '', 'template renders nothing for invalid URL');
 
     if ($failures !== []) {
-        fwrite(STDERR, "rewuu-feedback-forms smoke test: FAIL\n");
         foreach ($failures as $failure) {
             fwrite(STDERR, ' - ' . $failure . "\n");
         }
-        exit(1);
+        throw new \RuntimeException('rewuu-feedback-forms smoke test: FAIL');
     }
 
-    echo "rewuu-feedback-forms smoke test: PASS ({$checks} checks)\n";
+    fwrite(STDOUT, "rewuu-feedback-forms smoke test: PASS ({$checks} checks)\n");
 }
