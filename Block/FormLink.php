@@ -26,6 +26,11 @@ class FormLink extends Template
      */
     private $rewuuConfig;
 
+    /**
+     * @param Context $context
+     * @param Config $rewuuConfig
+     * @param array $data
+     */
     public function __construct(
         Context $context,
         Config $rewuuConfig,
@@ -82,7 +87,7 @@ class FormLink extends Template
     {
         $label = $this->rewuuConfig->getCtaLabel();
 
-        return $label !== '' ? $label : (string) __(self::DEFAULT_CTA_LABEL);
+        return $label !== '' ? $label : (string) __('Share your feedback');
     }
 
     /**
@@ -102,12 +107,18 @@ class FormLink extends Template
     }
 
     /**
+     * Accessible label for the link.
+     */
+    public function getAriaLabel(): string
+    {
+        return (string) __('Opens the Rewuu feedback form for this order in a new tab');
+    }
+
+    /**
      * Escaped accessible label for the link.
      */
     public function getEscapedAriaLabel(): string
     {
-        return $this->_escaper->escapeHtml(
-            (string) __('Opens the Rewuu feedback form for this order in a new tab')
-        );
+        return $this->_escaper->escapeHtml($this->getAriaLabel());
     }
 }

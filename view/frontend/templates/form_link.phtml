@@ -12,11 +12,11 @@
         <?= $escaper->escapeHtml(__('How did we do? Tell us about your order.')) ?>
     </p>
     <a class="action primary rewuu-feedback-cta__link"
-       href="<?= $block->getEscapedFormUrl() ?>"
+       href="<?= $escaper->escapeUrl($block->getFormUrl()) ?>"
        target="_blank"
        rel="noopener noreferrer"
-       aria-label="<?= $block->getEscapedAriaLabel() ?>">
-        <?= $block->getEscapedCtaLabel() ?>
+       aria-label="<?= $escaper->escapeHtmlAttr($block->getAriaLabel()) ?>">
+        <?= $escaper->escapeHtml($block->getCtaLabel()) ?>
     </a>
 </div>
 <?php endif; ?>

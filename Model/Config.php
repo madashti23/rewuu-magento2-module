@@ -26,13 +26,26 @@ class Config
      */
     private $scopeConfig;
 
-    public function __construct(ScopeConfigInterface $scopeConfig)
+    /**
+     * @var FormUrl
+     */
+    private $formUrl;
+
+    /**
+     * @param ScopeConfigInterface $scopeConfig
+     * @param FormUrl $formUrl
+     */
+    public function __construct(ScopeConfigInterface $scopeConfig, FormUrl $formUrl)
     {
         $this->scopeConfig = $scopeConfig;
+        $this->formUrl = $formUrl;
     }
 
     /**
      * Whether the storefront feedback link is enabled.
+     *
+     * @param int|null $storeId
+     * @return bool
      */
     public function isEnabled(?int $storeId = null): bool
     {
@@ -45,6 +58,9 @@ class Config
 
     /**
      * Published Rewuu feedback form URL, or an empty string when unset/invalid.
+     *
+     * @param int|null $storeId
+     * @return string
      */
     public function getFormUrl(?int $storeId = null): string
     {
@@ -54,11 +70,14 @@ class Config
             $storeId
         );
 
-        return FormUrl::normalize($value);
+        return $this->formUrl->normalize($value);
     }
 
     /**
      * Whether to show the feedback link on the order confirmation page.
+     *
+     * @param int|null $storeId
+     * @return bool
      */
     public function showOnSuccess(?int $storeId = null): bool
     {
@@ -71,6 +90,9 @@ class Config
 
     /**
      * Admin-configured button label (may be empty; the block supplies a default).
+     *
+     * @param int|null $storeId
+     * @return string
      */
     public function getCtaLabel(?int $storeId = null): string
     {

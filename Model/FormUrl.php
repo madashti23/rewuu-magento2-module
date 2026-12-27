@@ -27,9 +27,9 @@ class FormUrl
     public const PATH_PREFIX = '/f/';
 
     /**
-     * Slug characters allowed in a published form URL.
+     * Matching pattern for a canonical published feedback form URL.
      */
-    private const SLUG_PATTERN = '/\A[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}\z/';
+    private const CANONICAL_PATTERN = '#\Ahttps://rewuu\.com/f/([a-zA-Z0-9][a-zA-Z0-9_-]{0,63})/?\z#i';
 
     /**
      * Normalise an admin-supplied Rewuu form URL.
@@ -37,60 +37,34 @@ class FormUrl
      * Accepts only https://rewuu.com/f/<slug> (an optional trailing slash is
      * tolerated). Returns an empty string for anything else, so a bad value
      * can never be rendered as a link.
+     *
+     * @param string $url
+     * @return string
      */
-    public static function normalize(string $url): string
+    public function normalize(string $url): string
     {
         $url = trim($url);
         if ($url === '') {
             return '';
         }
 
-        $parts = parse_url($url);
-        if ($parts === false || !isset($parts['scheme'], $parts['host'])) {
+        $matches = [];
+        if (!preg_match(self::CANONICAL_PATTERN, $url, $matches)) {
             return '';
         }
 
-        if (strtolower($parts['scheme']) !== 'https') {
-            return '';
-        }
-
-        $host = strtolower($parts['host']);
-        if ($host !== self::HOST) {
-            return '';
-        }
-
-        if (isset($parts['port'])
-            || isset($parts['user'])
-            || isset($parts['pass'])
-            || isset($parts['query'])
-            || isset($parts['fragment'])
-        ) {
-            return '';
-        }
-
-        $path = $parts['path'] ?? '';
-        if (strpos($path, self::PATH_PREFIX) !== 0) {
-            return '';
-        }
-
-        $slug = substr($path, strlen(self::PATH_PREFIX));
-        if (substr($slug, -1) === '/') {
-            $slug = substr($slug, 0, -1);
-        }
-
-        if ($slug === '' || !preg_match(self::SLUG_PATTERN, $slug)) {
-            return '';
-        }
-
-        return 'https://' . self::HOST . self::PATH_PREFIX . $slug;
+        return 'https://' . self::HOST . self::PATH_PREFIX . $matches[1];
     }
 
     /**
      * Check whether a value is already a normalised form URL.
+     *
+     * @param string $url
+     * @return bool
      */
-    public static function isValid(string $url): bool
+    public function isValid(string $url): bool
     {
-        $normalized = self::normalize($url);
+        $normalized = $this->normalize($url);
 
         return $normalized !== '' && $normalized === trim($url);
     }

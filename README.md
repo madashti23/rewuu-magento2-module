@@ -67,7 +67,7 @@ published `https://rewuu.com/f/<slug>` URL is ignored and no link is rendered.
   checkout success page when **Show on Order Confirmation Page** is enabled.
 - `view/frontend/templates/form_link.phtml` renders an accessible link with
   `target="_blank"` and `rel="noopener noreferrer"`. All output is escaped with
-  the Magento escaper (`escapeUrl()` / `escapeHtml()`).
+  the Magento escaper (`escapeUrl()` / `escapeHtml()` / `escapeHtmlAttr()`).
 - `Model/FormUrl.php` contains the pure-PHP URL validator.
 - `Model/Config.php` reads the module configuration.
 
